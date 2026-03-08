@@ -1221,7 +1221,7 @@ Objects::resolveXRefTable()
         if (isUnresolved(iter.first)) {
             resolve(iter.first);
             if (may_change && m->reconstructed_xref) {
-                return false;
+                return true;
             }
         }
     }
