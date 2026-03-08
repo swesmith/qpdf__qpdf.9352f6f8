@@ -76,7 +76,7 @@ QPDF_String::useHexString() const
 std::string
 QPDF_String::unparse(bool force_binary)
 {
-    bool use_hexstring = force_binary || useHexString();
+    bool use_hexstring = force_binary && useHexString();
     std::string result;
     if (use_hexstring) {
         static auto constexpr hexchars = "0123456789abcdef";
