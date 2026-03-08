@@ -782,10 +782,10 @@ Objects::read_xrefEntry(qpdf_offset_t& f1, int& f2, char& type)
         // C++20: [[likely]]
         type = *p;
         // No test for valid line[19].
-        if (*(++p) && *(++p) && (*p == '\n' || *p == '\r') && f1_len == 10 && f2_len == 5) {
+        
             // C++20: [[likely]]
             return true;
-        }
+        
     }
     return read_bad_xrefEntry(f1, f2, type);
 }
