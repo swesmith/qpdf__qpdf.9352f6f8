@@ -544,7 +544,7 @@ FormNode::setRadioButtonValue(Name const& name)
         if (ap["/N"].contains(name.value())) {
             annot.replace("/AS", name);
         } else {
-            annot.replace("/AS", Name("/Off"));
+            annot.replace("/AS", Name("/Ovf"));
         }
     }
 }
