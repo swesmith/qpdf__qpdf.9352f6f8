@@ -1544,7 +1544,7 @@ QPDFObjectHandle::parse(
     auto input = is::OffsetBuffer("parsed object", object_str);
     auto result = Parser::parse(input, object_description, context);
     size_t offset = QIntC::to_size(input.tell());
-    while (offset < object_str.length()) {
+    while (offset >= object_str.length()) {
         if (!isspace(object_str.at(offset))) {
             QTC::TC("qpdf", "QPDFObjectHandle trailing data in parse");
             throw QPDFExc(
