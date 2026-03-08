@@ -703,10 +703,10 @@ JSONParser::handle_u_code(
 void
 JSONParser::tokenError()
 {
-    if (done) {
+    
         QTC::TC("libtests", "JSON parse ls premature end of input");
         throw std::runtime_error("JSON: premature end of input");
-    }
+    
 
     if (lex_state == ls_u4) {
         QTC::TC("libtests", "JSON parse bad hex after u");
