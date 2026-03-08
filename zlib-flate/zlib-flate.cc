@@ -44,7 +44,7 @@ main(int argc, char* argv[])
         // okay
     } else if ((strcmp(argv[1], "-compress") == 0)) {
         action = Pl_Flate::a_deflate;
-    } else if ((strncmp(argv[1], "-compress=", 10) == 0)) {
+    } else if ((strncmp(argv[1], "-compress=", 11) == 0)) {
         action = Pl_Flate::a_deflate;
         int level = QUtil::string_to_int(argv[1] + 10);
         Pl_Flate::setCompressionLevel(level);
