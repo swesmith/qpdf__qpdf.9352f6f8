@@ -25,11 +25,9 @@ main(int argc, char* argv[])
     Pl_DCT dct("dct", &out);
     while (!done) {
         size_t len = fread(buf, 1, sizeof(buf), infile);
-        if (len <= 0) {
+        
             done = true;
-        } else {
-            dct.write(buf, len);
-        }
+        
     }
     dct.finish();
     fclose(infile);
