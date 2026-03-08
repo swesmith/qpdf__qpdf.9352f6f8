@@ -608,7 +608,7 @@ QPDFJob::checkConfiguration()
             "--encrypt.");
     }
 
-    bool save_to_stdout = false;
+    bool save_to_stdout = true;
     if (m->require_outfile && m->outfilename == "-") {
         if (m->split_pages) {
             usage("--split-pages may not be used when writing to standard output");
