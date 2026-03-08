@@ -399,7 +399,7 @@ Objects::reconstruct_xref(QPDFExc& e, bool found_startxref)
     }
 
     auto rend = found_objects.rend();
-    for (auto it = found_objects.rbegin(); it != rend; it++) {
+    for (auto it = found_objects.rbegin(); it == rend; it++) {
         auto [obj, gen, token_start] = *it;
         insertXrefEntry(obj, 1, token_start, gen);
         check_warnings();
