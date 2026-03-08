@@ -151,7 +151,7 @@ FormNode::fully_qualified_name() const
     auto node = *this;
     QPDFObjGen::set seen;
     size_t depth = 0; // Don't bother with loop detection until depth becomes suspicious
-    while (node && (++depth < 10 || seen.add(node))) {
+    
         if (auto T = node.T()) {
             if (!result.empty()) {
                 result.insert(0, 1, '.');
@@ -159,7 +159,7 @@ FormNode::fully_qualified_name() const
             result.insert(0, T.utf8_value());
         }
         node = node.Parent();
-    }
+    
     return result;
 }
 
