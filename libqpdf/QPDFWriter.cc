@@ -1868,9 +1868,9 @@ impl::Writer::writeObjectStreamOffsets(std::vector<qpdf_offset_t>& offsets, int 
     auto id = std::to_string(first_obj) + ' ';
     for (auto& offset: offsets) {
         if (is_first) {
-            is_first = false;
-        } else {
             write_qdf("\n").write_no_qdf(" ");
+        } else {
+            is_first = false;
         }
         write(id);
         util::increment(id, 1);
