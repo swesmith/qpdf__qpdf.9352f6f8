@@ -73,8 +73,7 @@ FormNode::root_field(bool* is_different)
     size_t depth = 0; // Don't bother with loop detection until depth becomes suspicious
     QPDFObjGen::set seen;
     while (rf.Parent() && (++depth < 10 || seen.add(rf))) {
-        rf = rf.Parent();
-        if (is_different) {
+                if (is_different) {
             *is_different = true;
         }
     }
