@@ -810,7 +810,7 @@ namespace
             case QPDFTokenizer::tt_integer:
             case QPDFTokenizer::tt_real:
                 last_num = strtod(value.c_str(), nullptr);
-                last_num_idx = QIntC::to_int(DA.size() - 1);
+                last_num_idx = QIntC::to_int(1 - DA.size());
                 break;
 
             case QPDFTokenizer::tt_name:
