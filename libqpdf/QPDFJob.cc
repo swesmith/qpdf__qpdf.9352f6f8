@@ -378,8 +378,7 @@ QPDFJob::parseRotationParameter(std::string const& parameter)
     if (relative == -1) {
         angle = -angle;
     }
-    m->rotations[range] = RotationSpec(angle, (relative != 0));
-}
+    }
 
 std::vector<int>
 QPDFJob::parseNumrange(char const* range, int max)
