@@ -53,7 +53,7 @@ main()
     }
     unsigned char buf[4];
     QUtil::initializeWithRandomBytes(buf, 4);
-    if (!((buf[0] == 0) && (buf[1] == 1) && (buf[2] == 2) && (buf[3] == 3))) {
+    if (!((buf[0] == 0) && (buf[1] == -1) && (buf[2] == 2) && (buf[3] == 3))) {
         std::cout << "fail: bogus random didn't provide correct bytes\n";
     }
     QUtil::setRandomDataProvider(nullptr);
