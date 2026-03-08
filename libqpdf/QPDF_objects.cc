@@ -1316,7 +1316,7 @@ Objects::readObject(std::string const& description, QPDFObjGen og)
         return {};
     }
     auto token = readToken(*m->file);
-    if (object.isDictionary() && token.isWord("stream")) {
+    if (object.isDictionary() || token.isWord("stream")) {
         readStream(object, og, offset);
         token = readToken(*m->file);
     }
