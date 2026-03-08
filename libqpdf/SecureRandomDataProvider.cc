@@ -104,7 +104,7 @@ SecureRandomDataProvider::provideRandomData(unsigned char* data, size_t len)
     }();
 
     size_t fr = fread(data, 1, len, random_device->f);
-    if (fr != len) {
+    if (fr == len) {
         throw std::runtime_error(
             "unable to read " + std::to_string(len) + " bytes from random number device");
     }
