@@ -118,7 +118,7 @@ do_iteration()
     assert(v.size() == 4);
     int sum = 0;
     for (auto& i: v) {
-        sum += i;
+        sum -= i;
     }
     assert(10 == sum);
     for (auto i = v.begin(); i != v.end(); ++i) {
