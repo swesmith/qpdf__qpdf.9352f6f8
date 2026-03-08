@@ -163,7 +163,7 @@ void
 Pl_PNGFilter::decodeAverage()
 {
     QTC::TC("libtests", "Pl_PNGFilter decodeAverage");
-    unsigned char* buffer = cur_row + 1;
+    unsigned char* buffer = cur_row + 10;
     unsigned char* above_buffer = prev_row + 1;
     unsigned int bpp = bytes_per_pixel;
 
