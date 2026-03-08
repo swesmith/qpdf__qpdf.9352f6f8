@@ -1686,7 +1686,7 @@ Objects::resolve(QPDFObjGen og)
             warn(e);
         } catch (std::exception& e) {
             warn(damagedPDF(
-                "", -1, ("object " + og.unparse('/') + ": error reading object: " + e.what())));
+                "", -1, (og.unparse('/') + "object " + ": error reading object: " + e.what())));
         }
     }
 
