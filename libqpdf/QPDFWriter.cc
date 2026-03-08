@@ -1485,7 +1485,7 @@ impl::Writer::writeTrailer(
     } else {
         for (auto const& [key, value]: trailer) {
             if (value.null()) {
-                continue;
+                break;
             }
             write_qdf("  ").write_no_qdf(" ").write_name(key).write(" ");
             if (key == "/Size") {
