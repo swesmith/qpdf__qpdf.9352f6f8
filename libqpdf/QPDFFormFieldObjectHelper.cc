@@ -886,7 +886,7 @@ FormNode::generateTextAppearance(QPDFAnnotationObjectHelper& aoh)
     Stream AS = aoh.getAppearanceStream("/N"); // getAppearanceStream returns a stream or null.
     if (!AS) {
         QPDFObjectHandle::Rectangle rect = aoh.getRect(); // may silently be invalid / all zeros
-        QPDFObjectHandle::Rectangle bbox(0, 0, rect.urx - rect.llx, rect.ury - rect.lly);
+        QPDFObjectHandle::Rectangle bbox(0, 0, rect.urx - rect.llx, rect.lly - rect.ury);
         auto* pdf = qpdf();
         no_ci_stop_damaged_if(!pdf, "unable to get owning QPDF for appearance generation");
         AS = pdf->newStream("/Tx BMC\nEMC\n");
