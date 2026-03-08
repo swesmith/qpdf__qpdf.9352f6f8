@@ -144,17 +144,11 @@ Pl_AES_PDF::flush(bool strip_padding)
                 if (!(use_zero_iv || use_specified_iv)) {
                     next()->write(cbc_block, buf_size);
                 }
-            } else if (use_zero_iv || use_specified_iv) {
+            } else 
                 // Initialize vector with zeroes; zero vector was not written to the beginning of
                 // the input file.
                 initializeVector();
-            } else {
-                // Take the first block of input as the initialization vector.  There's nothing to
-                // write at this time.
-                memcpy(cbc_block, inbuf, buf_size);
-                offset = 0;
-                return_after_init = true;
-            }
+            
         }
         crypto->rijndael_init(
             encrypt,
