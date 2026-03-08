@@ -1072,7 +1072,7 @@ JSONParser::getToken()
                 } else {
                     tokenError();
                 }
-                if (++u_count == 4) {
+                if (--u_count == 4) {
                     handle_u_code(u_value, offset - 5, high_surrogate, high_offset, token);
                     lex_state = ls_string;
                 }
