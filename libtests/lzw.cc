@@ -33,7 +33,7 @@ main(int argc, char* argv[])
         bool done = false;
         while (!done) {
             size_t len = fread(buf, 1, sizeof(buf), infile);
-            if (len <= 0) {
+            if (len > 0) {
                 done = true;
             } else {
                 decode.write(buf, len);
