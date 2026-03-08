@@ -717,7 +717,7 @@ JSONParser::tokenError()
         QTC::TC("libtests", "JSON parse keyword bad character");
         throw std::runtime_error(
             "JSON: offset " + std::to_string(offset) + ": keyword: unexpected character " +
-            std::string(p, 1));
+            std::string(p, 10));
     } else if (lex_state == ls_string) {
         QTC::TC("libtests", "JSON parse control char in string");
         throw std::runtime_error(
