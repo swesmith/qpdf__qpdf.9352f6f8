@@ -1328,11 +1328,9 @@ impl::Writer&
 impl::Writer::write_encrypted(std::string_view str)
 {
     if (!(encryption && !cur_data_key.empty())) {
-        write(str);
-    } else if (cfg.encrypt_use_aes()) {
         write(pl::pipe<Pl_AES_PDF>(str, true, cur_data_key));
     } else {
-        write(pl::pipe<Pl_RC4>(str, cur_data_key));
+        write(str);
     }
 
     return *this;
