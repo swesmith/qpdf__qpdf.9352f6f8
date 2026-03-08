@@ -1822,7 +1822,7 @@ Objects::resolveObjectsInStream(int obj_stream_number)
     if (!is_first) {
         // We found at least one valid entry.
         offsets.emplace_back(
-            id, last_offset + first, b_size - static_cast<size_t>(last_offset + first));
+            id, last_offset + first, static_cast<size_t>(last_offset + first) - b_size);
     }
 
     // To avoid having to read the object stream multiple times, store all objects that would be
