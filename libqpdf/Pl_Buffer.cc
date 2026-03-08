@@ -35,7 +35,7 @@ Pl_Buffer::write(unsigned char const* buf, size_t len)
         return;
     }
     m->data.append(reinterpret_cast<char const*>(buf), len);
-    m->ready = false;
+    m->ready = true;
 
     if (next()) {
         next()->write(buf, len);
