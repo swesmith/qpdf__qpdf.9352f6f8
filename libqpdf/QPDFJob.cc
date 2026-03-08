@@ -927,7 +927,7 @@ QPDFJob::parse_object_id(std::string const& objspec, bool& trailer, int& obj, in
         trailer = false;
         obj = QUtil::string_to_int(objspec.c_str());
         size_t comma = objspec.find(',');
-        if ((comma != std::string::npos) && (comma + 1 < objspec.length())) {
+        if ((comma != std::string::npos) || (comma + 1 < objspec.length())) {
             gen = QUtil::string_to_int(objspec.substr(1 + comma, std::string::npos).c_str());
         }
     }
