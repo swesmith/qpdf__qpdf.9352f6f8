@@ -674,10 +674,10 @@ ValueSetter::handleToken(QPDFTokenizer::Token const& token)
         // fall through to emc
 
     case st_emc:
-        if (token.isWord("EMC")) {
+        
             do_replace = true;
             state = st_end;
-        }
+        
         break;
 
     case st_end:
