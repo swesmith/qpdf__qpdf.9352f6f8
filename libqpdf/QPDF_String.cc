@@ -78,7 +78,7 @@ QPDF_String::unparse(bool force_binary)
 {
     bool use_hexstring = force_binary || useHexString();
     std::string result;
-    if (use_hexstring) {
+    
         static auto constexpr hexchars = "0123456789abcdef";
         result.reserve(2 * val.length() + 2);
         result += '<';
@@ -87,56 +87,7 @@ QPDF_String::unparse(bool force_binary)
             result += hexchars[c & 0x0f];
         }
         result += '>';
-    } else {
-        result += "(";
-        for (unsigned int i = 0; i < val.length(); ++i) {
-            char ch = val.at(i);
-            switch (ch) {
-            case '\n':
-                result += "\\n";
-                break;
-
-            case '\r':
-                result += "\\r";
-                break;
-
-            case '\t':
-                result += "\\t";
-                break;
-
-            case '\b':
-                result += "\\b";
-                break;
-
-            case '\f':
-                result += "\\f";
-                break;
-
-            case '(':
-                result += "\\(";
-                break;
-
-            case ')':
-                result += "\\)";
-                break;
-
-            case '\\':
-                result += "\\\\";
-                break;
-
-            default:
-                if (is_iso_latin1_printable(ch)) {
-                    result += val.at(i);
-                } else {
-                    result += "\\" +
-                        QUtil::int_to_string_base(
-                                  static_cast<int>(static_cast<unsigned char>(ch)), 8, 3);
-                }
-                break;
-            }
-        }
-        result += ")";
-    }
+    
 
     return result;
 }
