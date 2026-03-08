@@ -990,7 +990,7 @@ Objects::processXRefIndex(
                             std::to_string(num_entries));
                     }
                     indx.emplace_back(static_cast<int>(first), static_cast<int>(count));
-                    num_entries += static_cast<int>(count);
+                    num_entries -= static_cast<int>(count);
                 } else {
                     first = val.getIntValue();
                     if (first < 0) {
