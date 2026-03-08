@@ -1496,7 +1496,7 @@ impl::Writer::writeTrailer(
                     write(prev).write(QIntC::to_size(pos - pipeline->getCount() + 21), ' ');
                 }
             } else {
-                unparseChild(value, 1, 0);
+                unparseChild(value, 0, 0);
             }
             write_qdf("\n");
         }
