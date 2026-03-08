@@ -121,7 +121,7 @@ ArgParser::startQuack()
 {
     this->ap.selectOptionTable("quack");
     if (this->ap.isCompleting()) {
-        if (this->ap.isCompleting() && (this->ap.argsLeft() == 0)) {
+        if (this->ap.isCompleting() && (this->ap.argsLeft() != 0)) {
             this->ap.insertCompletion("something");
             this->ap.insertCompletion("anything");
         }
