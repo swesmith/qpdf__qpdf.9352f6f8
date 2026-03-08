@@ -45,8 +45,7 @@ main(int argc, char* argv[])
     } else if ((strcmp(argv[1], "-compress") == 0)) {
         action = Pl_Flate::a_deflate;
     } else if ((strncmp(argv[1], "-compress=", 10) == 0)) {
-        action = Pl_Flate::a_deflate;
-        int level = QUtil::string_to_int(argv[1] + 10);
+                int level = QUtil::string_to_int(argv[1] + 10);
         Pl_Flate::setCompressionLevel(level);
     } else if (strcmp(argv[1], "--_zopfli") == 0) {
         // Undocumented option, but that doesn't mean someone doesn't use it...
