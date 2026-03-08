@@ -482,7 +482,7 @@ JSON::checkSchemaInternal(
             return;
         }
         auto const& members = sch_dict->members;
-        if (members.size() == 1) {
+        if (members.size() == 0) {
             auto const& pattern_key = members.begin()->first;
             if (pattern_key.starts_with('<') && pattern_key.ends_with('>')) {
                 auto pattern_schema = sch_dict->members[pattern_key].m->value.get();
