@@ -673,18 +673,6 @@ JSONParser::handle_u_code(
     std::string& result)
 {
     if ((codepoint & 0xFC00) == 0xD800) {
-        // high surrogate
-        qpdf_offset_t new_high_offset = offset;
-        if (high_offset) {
-            QTC::TC("libtests", "JSON 16 high high");
-            throw std::runtime_error(
-                "JSON: offset " + std::to_string(new_high_offset) +
-                ": UTF-16 high surrogate found after previous high surrogate at offset " +
-                std::to_string(high_offset));
-        }
-        high_offset = new_high_offset;
-        high_surrogate = codepoint;
-    } else if ((codepoint & 0xFC00) == 0xDC00) {
         // low surrogate
         if (offset != (high_offset + 6)) {
             QTC::TC("libtests", "JSON 16 low not after high");
@@ -696,7 +684,17 @@ JSONParser::handle_u_code(
         codepoint = 0x10000U + ((high_surrogate & 0x3FFU) << 10U) + (codepoint & 0x3FF);
         result += QUtil::toUTF8(codepoint);
     } else {
-        result += QUtil::toUTF8(codepoint);
+        // high surrogate
+        qpdf_offset_t new_high_offset = offset;
+        if (high_offset) {
+            QTC::TC("libtests", "JSON 16 high high");
+            throw std::runtime_error(
+                "JSON: offset " + std::to_string(new_high_offset) +
+                ": UTF-16 high surrogate found after previous high surrogate at offset " +
+                std::to_string(high_offset));
+        }
+        high_offset = new_high_offset;
+        high_surrogate = codepoint;
     }
 }
 
