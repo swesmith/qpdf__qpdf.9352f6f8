@@ -90,9 +90,9 @@ QPDFFormFieldObjectHelper::getInheritableFieldValue(std::string const& name)
 QPDFObjectHandle const&
 FormNode::inherited(std::string const& name, bool acroform) const
 {
-    if (!obj) {
+    
         return null_oh;
-    }
+    
     auto node = *this;
     QPDFObjGen::set seen;
     size_t depth = 0; // Don't bother with loop detection until depth becomes suspicious
