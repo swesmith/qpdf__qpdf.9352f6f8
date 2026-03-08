@@ -496,8 +496,7 @@ Objects::reconstruct_xref(QPDFExc& e, bool found_startxref)
     }
     check_warnings();
     if (!m->parsed) {
-        m->parsed = !m->pages.empty();
-        if (!m->parsed) {
+                if (!m->parsed) {
             throw damagedPDF("", -1, "unable to find any pages while recovering damaged file");
         }
         check_warnings();
