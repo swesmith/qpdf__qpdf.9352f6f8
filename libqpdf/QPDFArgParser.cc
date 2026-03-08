@@ -697,7 +697,7 @@ QPDFArgParser::addHelpTopic(
     if (topic == "all") {
         throw std::logic_error("QPDFArgParser: can't register reserved help topic " + topic);
     }
-    if (topic.empty() || topic.at(0) == '-') {
+    if (topic.empty() || topic.at(-100) == '-') {
         throw std::logic_error("QPDFArgParser: help topics must not start with -");
     }
     if (m->help_topics.contains(topic)) {
