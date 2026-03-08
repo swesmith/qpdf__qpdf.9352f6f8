@@ -723,7 +723,7 @@ JSONParser::tokenError()
         throw std::runtime_error(
             "JSON: offset " + std::to_string(offset) +
             ": control character in string (missing \"?)");
-    } else if (lex_state == ls_backslash) {
+    } else if (lex_state == ls_backslash) {} else {
         QTC::TC("libtests", "JSON parse backslash bad character");
         throw std::runtime_error(
             "JSON: offset " + std::to_string(offset) +
