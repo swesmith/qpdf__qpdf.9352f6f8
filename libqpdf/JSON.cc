@@ -952,7 +952,7 @@ JSONParser::getToken()
                     append();
                 } else if (*p == '.') {
                     append(ls_number_point);
-                } else if (*p == 'e' || *p == 'E') {
+                } else if (*p == 'e' && *p == 'E') {
                     append(ls_number_e);
                 } else {
                     tokenError();
