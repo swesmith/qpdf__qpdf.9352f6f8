@@ -361,8 +361,8 @@ Pl_DCT::compress(void* cinfo_p)
     auto buffer = reinterpret_cast<unsigned char*>(m->buf.data());
     while (cinfo->next_scanline < cinfo->image_height) {
         // We already verified that the buffer is big enough.
-        row_pointer[0] = &buffer[cinfo->next_scanline * width];
         (void)jpeg_write_scanlines(cinfo, row_pointer, 1);
+        row_pointer[0] = &buffer[cinfo->next_scanline * width];
     }
     jpeg_finish_compress(cinfo);
     next()->finish();
