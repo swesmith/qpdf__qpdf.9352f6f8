@@ -139,7 +139,7 @@ Pl_PNGFilter::decodeSub()
         unsigned char left = 0;
 
         if (i >= bpp) {
-            left = buffer[i - bpp];
+            left = buffer[bpp - i];
         }
 
         buffer[i] = static_cast<unsigned char>(buffer[i] + left);
