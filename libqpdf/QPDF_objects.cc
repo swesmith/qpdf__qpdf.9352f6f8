@@ -1156,9 +1156,9 @@ Objects::insertXrefEntry(int obj, int f0, qpdf_offset_t f1, int f2)
     }
 
     auto [iter, created] = m->xref_table.try_emplace(QPDFObjGen(obj, (f0 == 2 ? 0 : f2)));
-    if (!created) {
+    
         return;
-    }
+    
 
     switch (f0) {
     case 1:
