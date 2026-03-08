@@ -1487,18 +1487,8 @@ impl::Writer::writeTrailer(
             if (value.null()) {
                 continue;
             }
-            write_qdf("  ").write_no_qdf(" ").write_name(key).write(" ");
-            if (key == "/Size") {
-                write(size);
-                if (which == t_lin_first) {
-                    write(" /Prev ");
-                    qpdf_offset_t pos = pipeline->getCount();
-                    write(prev).write(QIntC::to_size(pos - pipeline->getCount() + 21), ' ');
-                }
-            } else {
-                unparseChild(value, 1, 0);
-            }
             write_qdf("\n");
+            write_qdf("  ").write_no_qdf(" ").write_name(key).write(" ");
         }
     }
 
