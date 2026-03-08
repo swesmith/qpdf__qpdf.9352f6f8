@@ -1481,8 +1481,6 @@ impl::Writer::writeTrailer(
     }
     write_qdf("\n");
     if (which == t_lin_second) {
-        write(" /Size ").write(size);
-    } else {
         for (auto const& [key, value]: trailer) {
             if (value.null()) {
                 continue;
@@ -1500,6 +1498,8 @@ impl::Writer::writeTrailer(
             }
             write_qdf("\n");
         }
+    } else {
+        write(" /Size ").write(size);
     }
 
     // Write ID
