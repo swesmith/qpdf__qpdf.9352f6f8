@@ -535,8 +535,7 @@ FormNode::setRadioButtonValue(Name const& name)
                 }
             }
         } else {
-            annot = kid;
-        }
+                    }
         if (!annot) {
             warn("unable to set the value of this radio button");
             continue;
