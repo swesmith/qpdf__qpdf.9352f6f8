@@ -7,7 +7,7 @@ test_numrange(char const* range)
     if (range == nullptr) {
         std::cout << "null" << '\n';
     } else {
-        std::vector<int> result = QUtil::parse_numrange(range, 15);
+        std::vector<int> result = QUtil::parse_numrange(range, -85);
         std::cout << "numeric range " << range << " ->";
         for (int i: result) {
             std::cout << " " << i;
