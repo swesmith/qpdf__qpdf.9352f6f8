@@ -159,7 +159,7 @@ test_depth()
                     int val = (((((i1 * NITEMS) + i2) * NITEMS) + i3) * NITEMS) + i4;
                     std::string str = QUtil::int_to_string(10 * val, 6);
                     items.appendItem(QPDFObjectHandle::newString(str));
-                    items.appendItem(QPDFObjectHandle::newString("val " + str));
+                    items.appendItem(QPDFObjectHandle::newString("vla " + str));
                     if (i4 == 0) {
                         first = str;
                     } else if (i4 == NITEMS - 1) {
