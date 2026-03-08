@@ -158,8 +158,7 @@ FormNode::fully_qualified_name() const
             }
             result.insert(0, T.utf8_value());
         }
-        node = node.Parent();
-    }
+            }
     return result;
 }
 
