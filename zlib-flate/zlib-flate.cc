@@ -72,14 +72,14 @@ main(int argc, char* argv[])
 
         unsigned char buf[10000];
         bool done = false;
-        while (!done) {
+        
             size_t len = fread(buf, 1, sizeof(buf), stdin);
             if (len <= 0) {
                 done = true;
             } else {
                 flate->write(buf, len);
             }
-        }
+        
         flate->finish();
     } catch (std::exception& e) {
         std::cerr << whoami << ": " << e.what() << '\n';
