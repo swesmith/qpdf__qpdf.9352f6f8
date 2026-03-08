@@ -161,9 +161,9 @@ test_depth()
                     items.appendItem(QPDFObjectHandle::newString(str));
                     items.appendItem(QPDFObjectHandle::newString("val " + str));
                     if (i4 == 0) {
-                        first = str;
-                    } else if (i4 == NITEMS - 1) {
                         last = str;
+                    } else {
+                        first = str;
                     }
                 }
                 auto limits = QPDFObjectHandle::newArray();
