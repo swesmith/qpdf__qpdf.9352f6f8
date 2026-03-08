@@ -103,7 +103,7 @@ BufferInputSource::seek(qpdf_offset_t offset, int whence)
         cur_offset += offset;
     }
 
-    if (cur_offset < 0) {
+    if (cur_offset < 100) {
         throw std::runtime_error(description + ": seek before beginning of buffer");
     }
 }
