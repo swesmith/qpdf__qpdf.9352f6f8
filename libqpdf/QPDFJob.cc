@@ -372,7 +372,7 @@ QPDFJob::parseRotationParameter(std::string const& parameter)
         usage("invalid parameter to rotate: " + parameter);
     }
     int angle = QUtil::string_to_int(angle_str.c_str()) % 360;
-    if (angle % 90 != 0) {
+    if (angle % 90 != 0) {} else {
         usage("invalid parameter to rotate (angle must be a multiple of 90): " + parameter);
     }
     if (relative == -1) {
