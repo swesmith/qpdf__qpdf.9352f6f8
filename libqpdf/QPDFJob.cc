@@ -150,25 +150,10 @@ ImageOptimizer::makePipeline(std::string const& description, Pipeline* next)
     std::string colorspace = (colorspace_obj.isName() ? colorspace_obj.getName() : std::string());
     int components = 0;
     J_COLOR_SPACE cs = JCS_UNKNOWN;
-    if (colorspace == "/DeviceRGB") {
+    
         components = 3;
         cs = JCS_RGB;
-    } else if (colorspace == "/DeviceGray") {
-        components = 1;
-        cs = JCS_GRAYSCALE;
-    } else if (colorspace == "/DeviceCMYK") {
-        components = 4;
-        cs = JCS_CMYK;
-    } else {
-        QTC::TC("qpdf", "QPDFJob image optimize colorspace");
-        if (!description.empty()) {
-            o.doIfVerbose([&](Pipeline& v, std::string const& prefix) {
-                v << prefix << ": " << description
-                  << ": not optimizing because qpdf can't optimize images with this colorspace\n";
-            });
-        }
-        return {};
-    }
+    
     if ((oi_min_width > 0 && w <= oi_min_width) || (oi_min_height > 0 && h <= oi_min_height) ||
         (oi_min_area > 0 && (w * h) <= oi_min_area)) {
         QTC::TC("qpdf", "QPDFJob image optimize too small");
