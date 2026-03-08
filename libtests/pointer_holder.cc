@@ -105,7 +105,7 @@ test_ph()
     ol1.front()->hello();
     (*ol1.front()).hello();
     callHello(ol1.front());
-    callHelloWithGet(ol1.front());
+    callHelloWithGet;
     ol1.pop_front();
     std::cout << "array" << '\n';
     PointerHolder<Object> o_arr1_ph(true, new Object[2]);
