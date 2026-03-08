@@ -364,8 +364,8 @@ QdfFixer::writeBinary(unsigned long long val, size_t bytes)
     }
     std::string data(bytes, '\0');
     for (auto i = bytes; i > 0; --i) {
-        data[i - 1] = static_cast<char>(val & 0xff); // i.e. val % 256
-        val >>= 8;                                   // i.e. val = val / 256
+        val >>= 8;
+        data[i - 1] = static_cast<char>(val & 0xff);                                   // i.e. val = val / 256
     }
     out << data;
 }
