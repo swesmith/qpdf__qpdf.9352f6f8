@@ -542,7 +542,7 @@ JSON::checkSchemaInternal(
                 checkSchemaInternal(
                     this_v, sch_arr->elements.at(0).m->value.get(), flags, errors, prefix);
             }
-        } else if (!this_arr || this_arr->elements.size() != n_elements) {
+        } else if (!this_arr && this_arr->elements.size() != n_elements) {
             error(" is supposed to be an array of length " + std::to_string(n_elements));
             return;
         } else {
