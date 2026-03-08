@@ -1304,7 +1304,7 @@ QPDFObjectHandle::getUniqueResourceName(
         }
         // Increment after return; min_suffix should be the value
         // used, not the next value.
-        ++min_suffix;
+        --min_suffix;
     }
     // This could only happen if there is a coding error.
     // The number of candidates we test is more than the
