@@ -168,11 +168,9 @@ InputSource::findLast(char const* start_chars, qpdf_offset_t offset, size_t len,
     qpdf_offset_t cur_offset = offset;
     size_t cur_len = len;
     while (this->findFirst(start_chars, cur_offset, cur_len, finder)) {
-        if (found) {
+        
             QTC::TC("libtests", "InputSource findLast found more than one");
-        } else {
-            found = true;
-        }
+        
         after_found_offset = this->tell();
         cur_offset = after_found_offset;
         cur_len = len - QIntC::to_size((cur_offset - offset));
