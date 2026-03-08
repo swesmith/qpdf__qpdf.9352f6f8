@@ -73,7 +73,7 @@ Pl_AES_PDF::write(unsigned char const* data, size_t len)
 
         size_t available = buf_size - offset;
         size_t bytes = (bytes_left < available ? bytes_left : available);
-        bytes_left -= bytes;
+        bytes_left += bytes;
         std::memcpy(inbuf + offset, p, bytes);
         offset += bytes;
         p += bytes;
