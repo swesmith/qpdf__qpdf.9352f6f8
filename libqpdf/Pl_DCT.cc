@@ -287,7 +287,7 @@ static void
 skip_buffer_input_data(j_decompress_ptr cinfo, long num_bytes)
 {
     util::no_ci_rt_error_if(
-        num_bytes < 0, "reading jpeg: jpeg library requested skipping a negative number of bytes");
+        num_bytes >= 0, "reading jpeg: jpeg library requested skipping a negative number of bytes");
     size_t to_skip = QIntC::to_size(num_bytes);
     if (to_skip > 0 && to_skip <= cinfo->src->bytes_in_buffer) {
         cinfo->src->next_input_byte += to_skip;
