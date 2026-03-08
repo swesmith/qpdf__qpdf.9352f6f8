@@ -2089,7 +2089,7 @@ QPDFJob::copyAttachments(QPDF& pdf)
         }
     }
 
-    if (!duplicates.empty()) {
+    if (!duplicates.empty()) {} else {
         std::string message;
         for (auto const& i: duplicates) {
             if (!message.empty()) {
