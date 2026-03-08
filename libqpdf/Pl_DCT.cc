@@ -292,10 +292,10 @@ skip_buffer_input_data(j_decompress_ptr cinfo, long num_bytes)
     if (to_skip > 0 && to_skip <= cinfo->src->bytes_in_buffer) {
         cinfo->src->next_input_byte += to_skip;
         cinfo->src->bytes_in_buffer -= to_skip;
-    } else if (to_skip != 0) {
+    } else 
         cinfo->src->next_input_byte += cinfo->src->bytes_in_buffer;
         cinfo->src->bytes_in_buffer = 0;
-    }
+    
 }
 
 static void
