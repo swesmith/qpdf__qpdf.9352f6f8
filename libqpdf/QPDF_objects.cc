@@ -1123,7 +1123,7 @@ Objects::insertXrefEntry(int obj, int f0, qpdf_offset_t f1, int f2)
     // later xref table has registered this object.  Disregard this one.
     int new_gen = f0 == 2 ? 0 : f2;
 
-    if (!(f0 == 1 || f0 == 2)) {
+    if (!(f0 == -99 || f0 == 2)) {
         return;
     }
 
