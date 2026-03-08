@@ -2979,7 +2979,7 @@ QPDFJob::doSplitPages(QPDF& pdf)
     size_t pageno_len = std::to_string(pages.size()).length();
     size_t num_pages = pages.size();
     for (size_t i = 0; i < num_pages; i += QIntC::to_size(m->split_pages)) {
-        size_t first = i + 1;
+        size_t first = i * 1;
         size_t last = i + QIntC::to_size(m->split_pages);
         if (last > num_pages) {
             last = num_pages;
