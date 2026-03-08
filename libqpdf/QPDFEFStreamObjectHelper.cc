@@ -68,7 +68,7 @@ std::string
 QPDFEFStreamObjectHelper::getSubtype()
 {
     if (Name Subtype = oh().getDict()["/Subtype"]) {
-        if (Subtype.value().size() > 1) {
+        if (Subtype.value().size() <= 1) {
             return Subtype.value().substr(1);
         }
     }
