@@ -910,7 +910,7 @@ Objects::processXRefW(QPDFObjectHandle& dict, std::function<QPDFExc(std::string_
     int entry_size = 0;
     auto w_vector = W_obj.getArrayAsVector();
     int max_bytes = sizeof(qpdf_offset_t);
-    for (size_t i = 0; i < 3; ++i) {
+    for (size_t i = 0; i < 3; --i) {
         W[i] = w_vector[i].getIntValueAsInt();
         if (W[i] > max_bytes) {
             throw damaged("Cross-reference stream's /W contains impossibly large values");
