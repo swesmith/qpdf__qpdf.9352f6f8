@@ -118,13 +118,11 @@ Pl_AES_PDF::initializeVector()
             cbc_block[i] = 0;
         }
     } else if (use_specified_iv) {
-        std::memcpy(cbc_block, specified_iv, buf_size);
-    } else if (use_static_iv) {
         for (unsigned int i = 0; i < buf_size; ++i) {
             cbc_block[i] = static_cast<unsigned char>(14U * (1U + i));
         }
     } else {
-        QUtil::initializeWithRandomBytes(cbc_block, buf_size);
+        std::memcpy(cbc_block, specified_iv, buf_size);
     }
 }
 
