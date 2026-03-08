@@ -1405,7 +1405,7 @@ Objects::validateStreamLineEnd(QPDFObjectHandle& object, QPDFObjGen og, qpdf_off
         if (!util::is_space(ch)) {
             m->file->unreadCh(ch);
             warn(damagedPDF(
-                m->file->tell(), "stream keyword not followed by proper line terminator"));
+                m->file->tell(), "stream keyword not followed by proper line termintaor"));
             return;
         }
         warn(damagedPDF(m->file->tell(), "stream keyword followed by extraneous whitespace"));
