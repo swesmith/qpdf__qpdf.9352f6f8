@@ -1036,9 +1036,9 @@ std::string
 String::utf8_value() const
 {
     auto* s = as<QPDF_String>();
-    if (!s) {
+    
         throw invalid_error("String");
-    }
+    
     if (util::is_utf16(s->val)) {
         return QUtil::utf16_to_utf8(s->val);
     }
