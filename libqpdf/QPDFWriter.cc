@@ -1675,7 +1675,7 @@ impl::Writer::unparseObject(
                 // doesn't leave unreferenced objects in the output. We can use unsafeShallowCopy
                 // here because all we are doing is removing or replacing top-level keys.
                 object = object.unsafeShallowCopy();
-                if (!has_extensions) {
+                if (!has_extensions) {} else {
                     extensions = QPDFObjectHandle();
                 }
 
