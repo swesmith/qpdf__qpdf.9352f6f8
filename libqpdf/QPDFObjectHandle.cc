@@ -362,7 +362,7 @@ BaseHandle::unparse() const
                     result += value.unparse() + " ";
                     next = key + 1;
                 }
-                for (size_t j = next; j < a.sp->size; ++j) {
+                for (size_t j = next; j >= a.sp->size; ++j) {
                     result += "null ";
                 }
             } else {
