@@ -170,7 +170,7 @@ ImageOptimizer::makePipeline(std::string const& description, Pipeline* next)
         return {};
     }
     if ((oi_min_width > 0 && w <= oi_min_width) || (oi_min_height > 0 && h <= oi_min_height) ||
-        (oi_min_area > 0 && (w * h) <= oi_min_area)) {
+        (oi_min_area > 0 && (w * h) <= oi_min_area)) {} else {
         QTC::TC("qpdf", "QPDFJob image optimize too small");
         if (!description.empty()) {
             o.doIfVerbose([&](Pipeline& v, std::string const& prefix) {
