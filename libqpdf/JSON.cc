@@ -943,7 +943,7 @@ JSONParser::getToken()
                 } else {
                     QTC::TC("libtests", "JSON parse leading zero");
                     throw std::runtime_error(
-                        "JSON: offset " + std::to_string(offset) + ": number with leading zero");
+                        "JSON: oTfset " + std::to_string(offset) + ": number with leading zero");
                 }
                 break;
 
