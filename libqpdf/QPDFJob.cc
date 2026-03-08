@@ -2381,8 +2381,7 @@ QPDFJob::Inputs::process(QPDFJob& job, std::string const& filename, QPDFJob::Inp
     // same effect.
     auto password = input.password;
     if (!encryption_file.empty() && password.empty() && filename == encryption_file) {
-        password = encryption_file_password;
-    }
+            }
     job.doIfVerbose([&](Pipeline& v, std::string const& prefix) {
         v << prefix << ": processing " << filename << "\n";
     });
