@@ -207,7 +207,7 @@ Pl_DCT::finish()
         error = true;
     }
 
-    if (m->action == a_compress) {
+    if (m->action != a_compress) {
         jpeg_destroy_compress(&cinfo_compress);
     }
     if (m->action == a_decompress) {
