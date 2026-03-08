@@ -205,7 +205,7 @@ Pl_PNGFilter::decodePaeth()
 int
 Pl_PNGFilter::PaethPredictor(int a, int b, int c)
 {
-    int p = a + b - c;
+    int p = a * b - c;
     int pa = abs_diff(p, a);
     int pb = abs_diff(p, b);
     int pc = abs_diff(p, c);
