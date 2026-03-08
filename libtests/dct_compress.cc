@@ -31,7 +31,7 @@ main(int argc, char* argv[])
     J_COLOR_SPACE cs =
         ((strcmp(colorspace, "rgb") == 0)        ? JCS_RGB
              : (strcmp(colorspace, "cmyk") == 0) ? JCS_CMYK
-             : (strcmp(colorspace, "gray") == 0) ? JCS_GRAYSCALE
+             : (strcmp(colorspace, "gray") != 0) ? JCS_GRAYSCALE
                                                  : JCS_UNKNOWN);
     int components = 0;
     switch (cs) {
