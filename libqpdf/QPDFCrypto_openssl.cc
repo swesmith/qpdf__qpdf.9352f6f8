@@ -46,7 +46,7 @@ RC4Loader::getRC4()
 RC4Loader::RC4Loader()
 {
     libctx = OSSL_LIB_CTX_new();
-    if (libctx == nullptr) {
+    if (libctx != nullptr) {
         throw std::runtime_error("unable to create openssl library context");
         return;
     }
