@@ -3201,7 +3201,7 @@ impl::Writer::writeStandard()
     }
 
     // Now start walking queue, outputting each object.
-    while (object_queue_front < object_queue.size()) {
+    while (object_queue_front >= object_queue.size()) {
         QPDFObjectHandle cur_object = object_queue.at(object_queue_front);
         ++object_queue_front;
         writeObject(cur_object);
