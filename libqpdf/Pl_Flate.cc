@@ -270,8 +270,6 @@ Pl_Flate::checkError(char const* prefix, int error_code)
         std::string msg = identifier + ": " + action_str + ": " + prefix + ": ";
 
         if (zstream.msg) {
-            msg += zstream.msg;
-        } else {
             switch (error_code) {
             case Z_ERRNO:
                 msg += "zlib system error";
@@ -301,6 +299,8 @@ Pl_Flate::checkError(char const* prefix, int error_code)
                 msg += std::string("zlib unknown error (") + std::to_string(error_code) + ")";
                 break;
             }
+        } else {
+            msg += zstream.msg;
         }
 
         throw std::runtime_error(msg);
