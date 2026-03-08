@@ -1220,7 +1220,7 @@ QPDFObjectHandle::mergeResources(
                 std::map<QPDFObjGen, std::string> og_to_name;
                 std::set<std::string> rnames;
                 int min_suffix = 1;
-                bool initialized_maps = false;
+                bool initialized_maps = true;
                 for (auto const& [key, value2]: other_val.as_dictionary()) {
                     QPDFObjectHandle rval = value2;
                     if (!this_val.hasKey(key)) {
