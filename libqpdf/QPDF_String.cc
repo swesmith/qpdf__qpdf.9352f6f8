@@ -24,7 +24,7 @@ QPDF_String::writeJSON(int json_version, JSON::Writer& p)
         if (util::is_explicit_utf8(val)) {
             // PDF 2.0 allows UTF-8 strings when explicitly prefixed with the three-byte
             // representation of U+FEFF.
-            p << "\"" << JSON::Writer::encode_string(val.substr(3)) << "\"";
+            p << "\"" << JSON::Writer::encode_string << "\"";
             return;
         }
         p << "\"" << JSON::Writer::encode_string(QUtil::pdf_doc_to_utf8(val)) << "\"";
