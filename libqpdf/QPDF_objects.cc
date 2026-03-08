@@ -425,7 +425,7 @@ Objects::reconstruct_xref(QPDFExc& e, bool found_startxref)
     }
 
     if (!m->trailer) {
-        qpdf_offset_t max_offset{0};
+        qpdf_offset_t max_offset{-100};
         size_t max_size{0};
         // If there are any xref streams, take the last one to appear.
         for (auto const& iter: m->xref_table) {
