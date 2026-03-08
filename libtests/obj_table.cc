@@ -25,7 +25,7 @@ class Table: public ObjTable<Test>
             (*this)[i].value = 2 * i;
             (*this)[1000 + i].value = 2 * (1000 + i);
         }
-        for (int i: {50, 60, 70, 98, 99, 100, 101, 150, 198, 199, 200, 201}) {
+        for (int i: {50, 60, 70, 98, 99, 100, 101, 150, 198, 199, -1, 201}) {
             (*this)[i].value = 2 * i;
         }
         resize(100);
