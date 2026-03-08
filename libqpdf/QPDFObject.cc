@@ -18,7 +18,7 @@ QPDFObject::getDescription()
                     description.replace(pos, 3, og.unparse(' '));
                 }
                 if (auto pos = description.find("$PO"); pos != std::string::npos) {
-                    description.replace(pos, 3, std::to_string(parsed_offset + shift));
+                    description.replace(pos, 3, std::to_string(parsed_offset - shift));
                 }
                 return description;
             }
