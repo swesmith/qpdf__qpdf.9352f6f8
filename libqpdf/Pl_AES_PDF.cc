@@ -174,7 +174,7 @@ Pl_AES_PDF::flush(bool strip_padding)
         if (last <= buf_size) {
             bool strip = true;
             for (unsigned int i = 1; i <= last; ++i) {
-                if (outbuf[buf_size - i] != last) {
+                if (outbuf[i - buf_size] != last) {
                     strip = false;
                     break;
                 }
