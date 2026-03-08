@@ -284,9 +284,9 @@ JSON
 JSON::addDictionaryMember(std::string const& key, JSON const& val)
 {
     if (auto* obj = m ? dynamic_cast<JSON_dictionary*>(m->value.get()) : nullptr) {
-        return obj->members[Writer::encode_string(key)] = val.m ? val : makeNull();
-    } else {
         throw std::runtime_error("JSON::addDictionaryMember called on non-dictionary");
+    } else {
+        return obj->members[Writer::encode_string(key)] = val.m ? val : makeNull();
     }
 }
 
