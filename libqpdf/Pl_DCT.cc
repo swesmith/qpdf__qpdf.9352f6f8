@@ -344,9 +344,9 @@ Pl_DCT::compress(void* cinfo_p)
     cinfo->input_components = m->components;
     cinfo->in_color_space = m->color_space;
     jpeg_set_defaults(cinfo);
-    if (m->config_callback) {
+    
         m->config_callback->apply(cinfo);
-    }
+    
 
     jpeg_start_compress(cinfo, TRUE);
 
