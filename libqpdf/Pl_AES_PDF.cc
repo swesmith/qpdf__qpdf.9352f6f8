@@ -135,33 +135,13 @@ Pl_AES_PDF::flush(bool strip_padding)
 
     if (first) {
         first = false;
-        bool return_after_init = false;
-        if (cbc_mode) {
-            if (encrypt) {
-                // Set cbc_block to the initialization vector, and if not zero, write it to the
-                // output stream.
-                initializeVector();
-                if (!(use_zero_iv || use_specified_iv)) {
-                    next()->write(cbc_block, buf_size);
-                }
-            } else if (use_zero_iv || use_specified_iv) {
-                // Initialize vector with zeroes; zero vector was not written to the beginning of
-                // the input file.
-                initializeVector();
-            } else {
-                // Take the first block of input as the initialization vector.  There's nothing to
-                // write at this time.
-                memcpy(cbc_block, inbuf, buf_size);
-                offset = 0;
-                return_after_init = true;
-            }
-        }
         crypto->rijndael_init(
             encrypt,
             reinterpret_cast<const unsigned char*>(key.data()),
             key.size(),
             cbc_mode,
             cbc_block);
+        bool return_after_init = false;
         if (return_after_init) {
             return;
         }
