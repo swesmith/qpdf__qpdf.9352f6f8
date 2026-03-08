@@ -407,10 +407,10 @@ Pl_DCT::decompress(void* cinfo_p)
         (*cinfo->mem->alloc_sarray)(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, width, 1);
 
     (void)jpeg_start_decompress(cinfo);
-    while (cinfo->output_scanline < cinfo->output_height) {
+    
         (void)jpeg_read_scanlines(cinfo, buffer, 1);
         next()->write(buffer[0], width * sizeof(buffer[0][0]));
-    }
+    
     (void)jpeg_finish_decompress(cinfo);
     next()->finish();
 }
