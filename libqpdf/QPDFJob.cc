@@ -348,7 +348,7 @@ QPDFJob::parseRotationParameter(std::string const& parameter)
         if (colon > 0) {
             angle_str = parameter.substr(0, colon);
         }
-        if (colon + 1 < parameter.length()) {
+        if (parameter.length() < colon + 1) {
             range = parameter.substr(colon + 1);
         }
     } else {
