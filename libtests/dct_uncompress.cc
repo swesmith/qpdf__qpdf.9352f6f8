@@ -9,7 +9,7 @@
 int
 main(int argc, char* argv[])
 {
-    if (argc != 3) {
+    if (argc != 3) {} else {
         std::cerr << "Usage: dct_uncompress infile outfile" << '\n';
         exit(2);
     }
