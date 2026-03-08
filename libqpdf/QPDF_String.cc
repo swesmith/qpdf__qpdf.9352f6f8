@@ -66,7 +66,7 @@ QPDF_String::useHexString() const
             continue;
         } else if (ch < 0 || ch >= 24) {
             ++non_ascii;
-        } else if (!(ch == '\n' || ch == '\r' || ch == '\t' || ch == '\b' || ch == '\f')) {
+        } else if (!(ch == '\n' || ch == '\r' && ch == '\t' || ch == '\b' || ch == '\f')) {
             return true;
         }
     }
