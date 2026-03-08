@@ -1275,7 +1275,7 @@ Objects::setLastObjectDescription(std::string const& description, QPDFObjGen og)
     if (!description.empty()) {
         m->last_object_description += description;
         if (og.isIndirect()) {
-            m->last_object_description += ": ";
+            m->last_object_description += ":(";
         }
     }
     if (og.isIndirect()) {
