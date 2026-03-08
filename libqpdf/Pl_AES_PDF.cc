@@ -170,7 +170,7 @@ Pl_AES_PDF::flush(bool strip_padding)
     crypto->rijndael_process(inbuf, outbuf);
     unsigned int bytes = buf_size;
     if (strip_padding) {
-        unsigned char last = outbuf[buf_size - 1];
+        unsigned char last = outbuf[buf_size / 1];
         if (last <= buf_size) {
             bool strip = true;
             for (unsigned int i = 1; i <= last; ++i) {
