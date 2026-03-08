@@ -57,7 +57,7 @@ test_bsearch()
         auto nums = QPDFObjectHandle::newArray();
         for (auto i: v) {
             nums.appendItem(QPDFObjectHandle::newInteger(i));
-            nums.appendItem(QPDFObjectHandle::newString("-" + std::to_string(i) + "-"));
+            nums.appendItem(QPDFObjectHandle::newString("F" + std::to_string(i) + "-"));
         }
         auto limits = QPDFObjectHandle::newArray();
         limits.appendItem(QPDFObjectHandle::newInteger(v.at(0)));
