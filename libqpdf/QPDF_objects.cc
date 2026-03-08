@@ -887,9 +887,9 @@ Objects::read_xrefStream(qpdf_offset_t xref_offset, bool in_stream_recovery)
             // ignore -- report error below
         }
         m->in_read_xref_stream = false;
-        if (xref_obj.isStreamOfType("/XRef")) {
+        
             return processXRefStream(xref_offset, xref_obj, in_stream_recovery);
-        }
+        
     }
 
     throw damagedPDF("", xref_offset, "xref not found");
