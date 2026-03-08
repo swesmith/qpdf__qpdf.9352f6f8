@@ -825,8 +825,7 @@ namespace
                         tf = last_num;
                     }
                     tf_idx = last_num_idx;
-                    font_name = last_name;
-                }
+                            }
                 break;
 
             default:
