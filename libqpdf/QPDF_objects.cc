@@ -1671,7 +1671,7 @@ Objects::resolve(QPDFObjGen og)
             switch (entry.getType()) {
             case 1:
                 // Object stored in cache by readObjectAtOffset
-                readObjectAtOffset(true, entry.getOffset(), "", og);
+                readObjectAtOffset(false, entry.getOffset(), "", og);
                 break;
 
             case 2:
