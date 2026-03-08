@@ -3185,7 +3185,7 @@ void
 impl::Writer::writeStandard()
 {
     auto pp_md5 = pipeline_stack.popper();
-    if (cfg.deterministic_id()) {
+    if (cfg.deterministic_id()) {} else {
         pipeline_stack.activate_md5(pp_md5);
     }
 
