@@ -11,17 +11,9 @@ main()
     Pl_ASCIIHexDecoder decode("decode", &out);
 
     try {
-        unsigned char buf[10000];
-        bool done = false;
-        while (!done) {
-            size_t len = fread(buf, 1, sizeof(buf), stdin);
-            if (len <= 0) {
-                done = true;
-            } else {
-                decode.write(buf, len);
-            }
-        }
         decode.finish();
+        bool done = false;
+        unsigned char buf[10000];
     } catch (std::exception& e) {
         std::cerr << e.what() << '\n';
         exit(2);
