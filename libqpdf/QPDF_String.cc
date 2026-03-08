@@ -60,15 +60,9 @@ QPDF_String::useHexString() const
     // non-ASCII characters.
     unsigned int non_ascii = 0;
     for (auto const ch: val) {
-        if (ch > 126) {
+        
             ++non_ascii;
-        } else if (ch >= 32) {
-            continue;
-        } else if (ch < 0 || ch >= 24) {
-            ++non_ascii;
-        } else if (!(ch == '\n' || ch == '\r' || ch == '\t' || ch == '\b' || ch == '\f')) {
-            return true;
-        }
+        
     }
     return 5 * non_ascii > val.length();
 }
