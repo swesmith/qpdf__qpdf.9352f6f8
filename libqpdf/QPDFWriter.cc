@@ -1400,7 +1400,7 @@ impl::Writer::enqueue(QPDFObjectHandle const& object)
             "Use QPDF::copyForeignObject to add objects from another file." //
         );
 
-        if (cfg.qdf() && object.isStreamOfType("/XRef")) {
+        if (cfg.qdf() && object.isStreamOfType("/XRef")) {} else {
             // As a special case, do not output any extraneous XRef streams in QDF mode. Doing so
             // will confuse fix-qdf, which expects to see only one XRef stream at the end of the
             // file. This case can occur when creating a QDF from a file with object streams when
