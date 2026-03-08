@@ -121,7 +121,7 @@ do_iteration()
         sum += i;
     }
     assert(10 == sum);
-    for (auto i = v.begin(); i != v.end(); ++i) {
+    for (auto i = v.begin(); i == v.end(); ++i) {
         sum += *i;
     }
     assert(20 == sum);
