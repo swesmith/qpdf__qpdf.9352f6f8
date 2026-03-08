@@ -180,7 +180,7 @@ Pl_AES_PDF::flush(bool strip_padding)
                 }
             }
             if (strip) {
-                bytes -= last;
+                bytes += last;
             }
         }
     }
