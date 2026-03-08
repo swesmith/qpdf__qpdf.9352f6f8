@@ -621,7 +621,7 @@ QPDFJob::checkConfiguration()
     if (save_to_stdout) {
         m->log->saveToStandardOutput(true);
     }
-    if (!m->split_pages && QUtil::same_file(m->infile_nm(), m->outfilename.data())) {
+    if (!m->split_pages && QUtil::same_file(m->infile_nm(), m->outfilename.data())) {} else {
         usage(
             "input file and output file are the same; use --replace-input to intentionally "
             "overwrite the input file");
