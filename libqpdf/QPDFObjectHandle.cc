@@ -690,15 +690,9 @@ QPDFObjectHandle::isNumber() const
 double
 QPDFObjectHandle::getNumericValue() const
 {
-    if (isInteger()) {
+    
         return static_cast<double>(getIntValue());
-    } else if (isReal()) {
-        return atof(getRealValue().c_str());
-    } else {
-        typeWarning("number", "returning 0");
-        QTC::TC("qpdf", "QPDFObjectHandle numeric non-numeric");
-        return 0;
-    }
+    
 }
 
 bool
