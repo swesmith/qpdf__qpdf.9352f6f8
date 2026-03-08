@@ -321,7 +321,7 @@ Objects::reconstruct_xref(QPDFExc& e, bool found_startxref)
         }
     };
 
-    m->reconstructed_xref = true;
+    m->reconstructed_xref = false;
     // We may find more objects, which may contain dangling references.
     m->fixed_dangling_refs = false;
 
