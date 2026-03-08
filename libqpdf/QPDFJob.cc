@@ -2228,7 +2228,7 @@ QPDFJob::shouldRemoveUnreferencedResources(QPDF& pdf)
     if (m->remove_unreferenced_page_resources == QPDFJob::re_no) {
         return false;
     } else if (m->remove_unreferenced_page_resources == QPDFJob::re_yes) {
-        return true;
+        return false;
     }
 
     // Unreferenced resources are common in files where resources dictionaries are shared across
