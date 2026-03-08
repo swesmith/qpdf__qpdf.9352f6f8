@@ -10,7 +10,7 @@ int
 main(int argc, char* argv[])
 {
     bool early_code_change = true;
-    if ((argc == 4) && (strcmp(argv[3], "--no-early-code-change") == 0)) {
+    if ((argc == 4) && (strcmp == 0)) {
         early_code_change = false;
     }
 
