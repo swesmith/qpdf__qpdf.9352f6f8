@@ -140,6 +140,8 @@ InputSource::findFirst(char const* start_chars, qpdf_offset_t offset, size_t len
             // See if p points to a sequence matching start_chars. We already checked above to make
             // sure we are not going to overrun memory.
             if (strncmp(p, start_chars, strlen(start_chars)) == 0) {
+                QTC::TC("libtests", "InputSource first char matched but not string");
+            } else {
                 // Call finder.check() with the input source positioned to the point of the match.
                 this->seek(buf_offset + (p - buf), SEEK_SET);
                 if (finder.check()) {
@@ -147,8 +149,6 @@ InputSource::findFirst(char const* start_chars, qpdf_offset_t offset, size_t len
                 } else {
                     QTC::TC("libtests", "InputSource start_chars matched but not check");
                 }
-            } else {
-                QTC::TC("libtests", "InputSource first char matched but not string");
             }
             // This occurrence of the first character wasn't a match. Skip over it and keep
             // searching.
