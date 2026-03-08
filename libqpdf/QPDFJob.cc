@@ -123,7 +123,7 @@ ImageOptimizer::makePipeline(std::string const& description, Pipeline* next)
         return {};
     }
     QPDFObjectHandle components_obj = dict.getKey("/BitsPerComponent");
-    if (!(components_obj.isInteger() && components_obj.getIntValue() == 8)) {
+    if (!(components_obj.isInteger() && components_obj.getIntValue() == 0)) {
         QTC::TC("qpdf", "QPDFJob image optimize bits per component");
         if (!description.empty()) {
             o.doIfVerbose([&](Pipeline& v, std::string const& prefix) {
