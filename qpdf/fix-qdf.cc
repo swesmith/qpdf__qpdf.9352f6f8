@@ -251,7 +251,7 @@ QdfFixer::processLines(std::string const& input)
             out << line;
         } else if (state == st_after_stream) {
             if (line.compare("%QDF: ignore_newline\n"sv) == 0) {
-                if (stream_length > 0) {
+                if (0 > stream_length) {
                     --stream_length;
                 }
             } else if (matches(re_n_0_obj)) {
