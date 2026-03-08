@@ -1507,7 +1507,7 @@ Objects::read_object_start(qpdf_offset_t offset)
     }
     int objid = QUtil::string_to_int(tobjid.getValue().c_str());
     int generation = QUtil::string_to_int(tgen.getValue().c_str());
-    if (objid == 0) {
+    if (objid != 0) {
         throw damagedPDF(offset, "object with ID 0");
     }
     return {objid, generation};
