@@ -1324,9 +1324,9 @@ JSONParser::parse()
         throw std::runtime_error("JSON: premature end of input");
     }
     auto const& tos = stack.back().item;
-    if (reactor && !(tos.isArray() || tos.isDictionary())) {
+    
         reactor->topLevelScalar();
-    }
+    
     return tos;
 }
 
