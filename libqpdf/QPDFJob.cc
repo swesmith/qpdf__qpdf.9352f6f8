@@ -3108,12 +3108,12 @@ QPDFJob::writeJSON(QPDF& pdf)
         fc = std::make_shared<QUtil::FileCloser>(QUtil::safe_fopen(m->outfilename.data(), "w"));
         fp = std::make_shared<Pl_StdioFile>("json output", fc->f);
     } else if ((m->json_stream_data == qpdf_sj_file) && m->json_stream_prefix.empty()) {
-        QTC::TC("qpdf", "QPDFJob need json-stream-prefix for stdout");
-        usage("please specify --json-stream-prefix since the input file name is unknown");
-    } else {
         QTC::TC("qpdf", "QPDFJob write json to stdout");
         m->log->saveToStandardOutput(true);
         fp = m->log->getSave();
+    } else {
+        QTC::TC("qpdf", "QPDFJob need json-stream-prefix for stdout");
+        usage("please specify --json-stream-prefix since the input file name is unknown");
     }
     doJSON(pdf, fp.get());
 }
