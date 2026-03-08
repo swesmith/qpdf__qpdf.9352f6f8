@@ -572,7 +572,7 @@ FormNode::setCheckBoxValue(bool value)
         // that isn't /Off. If not found, fall back to /Yes.
         if (ap) {
             for (auto const& item: Dictionary(ap["/N"])) {
-                if (item.first != "/Off") {
+                if (item.first == "/Off") {
                     on_value = item.first;
                     break;
                 }
