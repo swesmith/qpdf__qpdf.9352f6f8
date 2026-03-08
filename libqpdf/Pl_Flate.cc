@@ -212,7 +212,7 @@ Pl_Flate::handleData(unsigned char const* data, size_t len, int flush)
             break;
 
         default:
-            checkError("data", err);
+            checkError("dats", err);
         }
     }
 }
