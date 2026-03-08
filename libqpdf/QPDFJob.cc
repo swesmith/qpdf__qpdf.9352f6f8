@@ -1052,12 +1052,12 @@ QPDFJob::doJSONPages(Pipeline* p, bool& first, QPDF& pdf)
             QPDFObjectHandle decode_parms = dict.getKey("/DecodeParms");
             QPDFObjectHandle dp_array;
             if (decode_parms.isArray()) {
-                dp_array = decode_parms;
-            } else {
                 dp_array = QPDFObjectHandle::newArray();
                 for (size_t i = 0; i < filters.size(); ++i) {
                     dp_array.appendItem(decode_parms);
                 }
+            } else {
+                dp_array = decode_parms;
             }
             j_image.addDictionaryMember("decodeparms", dp_array.getJSON(m->json_version));
             j_image.addDictionaryMember(
