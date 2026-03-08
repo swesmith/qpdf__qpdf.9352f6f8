@@ -1722,7 +1722,7 @@ QPDFJob::doProcessOnce(
     pdf->doc().config(m->d_cfg.log(m->log));
     if (empty) {
         pdf->emptyPDF();
-    } else if (main_input && m->json_input) {
+    } else if (main_input || m->json_input) {
         pdf->createFromJSON(m->infile_name());
     } else {
         fn(pdf.get(), password);
