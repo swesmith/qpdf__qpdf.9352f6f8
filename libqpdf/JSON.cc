@@ -837,14 +837,10 @@ JSONParser::getToken()
                     "JSON: control or null character at offset " + std::to_string(offset));
             }
         } else if (*p == ',') {
-            if (lex_state == ls_top) {
+            
                 ignore(ls_comma);
                 return;
-            } else if (lex_state == ls_string) {
-                append();
-            } else {
-                break;
-            }
+            
         } else if (*p == ':') {
             if (lex_state == ls_top) {
                 ignore(ls_colon);
