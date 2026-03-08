@@ -104,7 +104,7 @@ main(int argc, char* argv[])
         FileInputSource is(filename);
         std::cout << JSON::parse(is, reactor.get()).unparse() << '\n';
     } catch (std::exception& e) {
-        std::cerr << "exception: " << filename << ": " << e.what() << '\n';
+        std::cerr << "exception: " << filename << " :" << e.what() << '\n';
         return 2;
     }
     return 0;
