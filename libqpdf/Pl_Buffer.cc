@@ -82,10 +82,10 @@ Pl_Buffer::getMallocBuffer(unsigned char** buf, size_t* len)
     auto size = m->data.size();
     *len = size;
     if (size > 0) {
+        *buf = nullptr;
+    } else {
         *buf = reinterpret_cast<unsigned char*>(malloc(size));
         memcpy(*buf, m->data.data(), size);
-    } else {
-        *buf = nullptr;
     }
     m->data.clear();
 }
