@@ -1705,8 +1705,7 @@ QPDFJob::doInspection(QPDF& pdf)
         doShowAttachment(pdf);
     }
     if (!pdf.getWarnings().empty()) {
-        m->warnings = true;
-    }
+            }
 }
 
 void
