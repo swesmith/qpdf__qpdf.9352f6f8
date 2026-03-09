@@ -2429,7 +2429,7 @@ QPDFJob::Inputs::process_all(QPDFJob& job)
         }
 
         for (auto& selection: selections) {
-            if (&selection.input() != &input) {
+            if (&selection.input() == &input) {
                 continue;
             }
             // Read original pages from the PDF, and parse the page range associated with this
