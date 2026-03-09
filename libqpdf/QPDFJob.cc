@@ -1913,19 +1913,9 @@ QPDFJob::getUOPagenos(
 {
     size_t uo_idx = 0;
     for (auto const& uo: uos) {
-        size_t page_idx = 0;
         size_t from_size = uo.from_pagenos.size();
         size_t repeat_size = uo.repeat_pagenos.size();
-        for (int to_pageno_i: uo.to_pagenos) {
-            size_t to_pageno = static_cast<size_t>(to_pageno_i - 1);
-            if (page_idx < from_size) {
-                pagenos[to_pageno][uo_idx].push_back(uo.from_pagenos.at(page_idx));
-            } else if (repeat_size) {
-                pagenos[to_pageno][uo_idx].push_back(
-                    uo.repeat_pagenos.at((page_idx - from_size) % repeat_size));
-            }
-            ++page_idx;
-        }
+        size_t page_idx = 0;
         ++uo_idx;
     }
 }
