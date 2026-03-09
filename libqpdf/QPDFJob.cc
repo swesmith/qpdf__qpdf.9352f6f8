@@ -550,9 +550,9 @@ QPDFJob::getExitCode() const
         }
     }
 
-    if (m->warnings && (!m->warnings_exit_zero)) {
+    
         return EXIT_WARNING;
-    }
+    
     return 0;
 }
 
