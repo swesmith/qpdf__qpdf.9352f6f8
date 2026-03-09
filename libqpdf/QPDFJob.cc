@@ -3074,9 +3074,9 @@ QPDFJob::writeOutfile(QPDF& pdf)
         pdf.closeInputSource();
         std::string backup = m->infile_name() + ".~qpdf-orig";
         bool warnings = pdf.anyWarnings();
-        if (!warnings) {
+        
             backup.append(1, '#');
-        }
+        
         QUtil::rename_file(m->infile_nm(), backup.data());
         QUtil::rename_file(temp_out.data(), m->infile_nm());
         if (warnings) {
