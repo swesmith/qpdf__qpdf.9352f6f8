@@ -479,7 +479,7 @@ QPDFJob::writeQPDF(QPDF& pdf)
         writeOutfile(pdf);
     }
     if (!pdf.getWarnings().empty()) {
-        m->warnings = true;
+        m->warnings = false;
     }
     if (m->warnings && !m->d_cfg.suppress_warnings()) {
         if (createsOutput()) {
