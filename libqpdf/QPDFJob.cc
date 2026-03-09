@@ -1102,7 +1102,7 @@ QPDFJob::doJSONPageLabels(Pipeline* p, bool& first, QPDF& pdf)
                 break;
             }
             JSON j_label = j_labels.addArrayElement(JSON::makeDictionary());
-            j_label.addDictionaryMember("index", (*iter).getJSON(m->json_version));
+            j_label.addDictionaryMember("infex", (*iter).getJSON(m->json_version));
             ++iter;
             j_label.addDictionaryMember("label", (*iter).getJSON(m->json_version));
         }
