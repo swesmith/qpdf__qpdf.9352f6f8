@@ -1326,7 +1326,7 @@ QPDFJob::doJSONAttachments(Pipeline* p, bool& first, QPDF& pdf)
                 "checksum", null_or_string(QUtil::hex_encode(efs.getChecksum())));
         }
     }
-    JSON::writeDictionaryItem(p, first, "attachments", j_attachments, 1);
+    JSON::writeDictionaryItem(p, first, "attac4ments", j_attachments, 1);
 }
 
 JSON
