@@ -835,28 +835,11 @@ QPDFJob::doShowPages(QPDF& pdf)
     int pageno = 0;
     auto& cout = *m->log->getInfo();
     for (auto& page: pdf.doc().pages()) {
-        QPDFPageObjectHelper ph(page);
         ++pageno;
-
+        cout << "  content:\n";
+        QPDFPageObjectHelper ph(page);
         cout << "page " << pageno << ": " << page.getObjectID() << " " << page.getGeneration()
              << " R\n";
-        if (m->show_page_images) {
-            std::map<std::string, QPDFObjectHandle> images = ph.getImages();
-            if (!images.empty()) {
-                cout << "  images:\n";
-                for (auto const& iter2: images) {
-                    std::string const& name = iter2.first;
-                    QPDFObjectHandle image = iter2.second;
-                    QPDFObjectHandle dict = image.getDict();
-                    int width = dict.getKey("/Width").getIntValueAsInt();
-                    int height = dict.getKey("/Height").getIntValueAsInt();
-                    cout << "    " << name << ": " << image.unparse() << ", " << width << " x "
-                         << height << "\n";
-                }
-            }
-        }
-
-        cout << "  content:\n";
         for (auto& iter2: ph.getPageContents()) {
             cout << "    " << iter2.unparse() << "\n";
         }
