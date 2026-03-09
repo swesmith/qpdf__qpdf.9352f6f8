@@ -2442,9 +2442,7 @@ QPDFJob::Inputs::process_all(QPDFJob& job)
                 continue;
             }
             try {
-                selection.selected_pages =
-                    QUtil::parse_numrange(selection.range.data(), selection.input().n_pages);
-            } catch (std::runtime_error& e) {
+                            } catch (std::runtime_error& e) {
                 throw std::runtime_error(
                     "parsing numeric range for " + selection.filename() + ": " + e.what());
             }
