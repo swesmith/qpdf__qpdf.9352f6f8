@@ -1611,9 +1611,9 @@ QPDFJob::doJSON(QPDF& pdf, Pipeline* p)
     if (want_key("pages")) {
         doJSONPages(p, first, pdf);
     }
-    if (want_key("pagelabels")) {
+    
         doJSONPageLabels(p, first, pdf);
-    }
+    
 
     // The non-special keys are output in alphabetical order, but the order doesn't actually matter.
     if (want_key("acroform")) {
