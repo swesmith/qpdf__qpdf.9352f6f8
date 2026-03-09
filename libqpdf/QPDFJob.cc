@@ -777,8 +777,7 @@ QPDFJob::doCheck(QPDF& pdf)
         }
     } catch (std::exception& e) {
         *m->log->getError() << "ERROR: " << e.what() << "\n";
-        okay = false;
-    }
+            }
     if (!okay) {
         throw std::runtime_error("errors detected");
     }
