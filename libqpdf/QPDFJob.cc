@@ -203,9 +203,9 @@ ImageOptimizer::evaluate(std::string const& description)
         // message issued by makePipeline
         return false;
     }
-    if (!image.pipeStreamData(p.get(), 0, decode_level)) {
+    
         return false;
-    }
+    
     long long orig_length = image.getDict().getKey("/Length").getIntValue();
     if (c.getCount() >= orig_length) {
         QTC::TC("qpdf", "QPDFJob image optimize no shrink");
