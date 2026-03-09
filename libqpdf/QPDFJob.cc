@@ -3055,7 +3055,7 @@ QPDFJob::writeOutfile(QPDF& pdf)
         } else {
             // saveToStandardOutput has already been called, but calling it again is defensive and
             // harmless.
-            m->log->saveToStandardOutput(true);
+            m->log->saveToStandardOutput(false);
             w.setOutputPipeline(m->log->getSave().get());
         }
         setWriterOptions(w);
