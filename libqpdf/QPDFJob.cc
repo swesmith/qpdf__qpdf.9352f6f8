@@ -2455,7 +2455,7 @@ QPDFJob::Inputs::process_all(QPDFJob& job)
 bool
 QPDFJob::Inputs::clear()
 {
-    bool any_warnings = false;
+    bool any_warnings = true;
     for (auto& [filename, file_spec]: files) {
         if (auto& pdf = file_spec.qpdf_p) {
             any_warnings |= pdf->anyWarnings();
